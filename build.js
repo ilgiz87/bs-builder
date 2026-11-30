@@ -9,10 +9,18 @@ const sass = require("sass");
 
 // Какие варианты собираем: имя файла SCSS -> имя файла CSS в dist
 const targets = {
-  "grid":    "bootstrap-grid",    // вариант 1: только сетка
-  "base":    "bootstrap-base",    // вариант 2: сетка + цвета + базовое оформление
-  "minimal": "bootstrap-minimal", // вариант 3: голая сетка + цвета, без лишнего
+  "grid":             "bootstrap-grid",     // вариант 1: только сетка
+  "base":             "bootstrap-base",     // вариант 2: сетка + цвета + базовое оформление
+  "minimal":          "bootstrap-minimal",  // вариант 3: голая сетка + цвета, без лишнего
+  "bootstrap-custom": "bootstrap",          // стандартный Bootstrap + ваши цвета
 };
+
+// Что собирается какой командой:
+//   npm run build        -> все варианты + стандартный (всё сразу)
+//   npm run build:std    -> только стандартный bootstrap.min.css
+//   npm run build:all    -> только минимизированные варианты (без стандартного)
+const standardTargets = ["bootstrap-custom"];
+const variantTargets  = ["grid", "base", "minimal"];
 
 // Для каких вариантов вырезать лишние правила из готового CSS.
 // Селекторы вида /^h[1-6]/ срабатывают и для ".h1" (первая
@@ -70,11 +78,15 @@ function buildOne(name, outName) {
   console.log(`✔ ${name}.scss -> dist/css/${outName}.min.css (${kb} КБ)`);
 }
 
-function build() {
-  for (const [name, outName] of Object.entries(targets)) buildOne(name, outName);
+function build(names) {
+  const wanted = names || Object.keys(targets);
+  for (const name of wanted) buildOne(name, targets[name]);
 }
 
-if (process.argv.includes("--watch")) {
+const arg = process.argv[2]; // --standard | --variants | пусто (= всё)
+if (arg === "--standard")      build(standardTargets);
+else if (arg === "--variants") build(variantTargets);
+else if (arg === "--watch") {
   console.log("Слежение за файлами... (Ctrl+C — остановить)\n");
   sass.compileString("", {}); // прогрев
   const watcher = sass.watch(

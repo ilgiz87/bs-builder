@@ -8,16 +8,8 @@
 @import "colors-only"; // <-- ваши цвета (простой файл без синтаксиса)
 
 // --- Ширина контейнеров -------------------------------------
-// Превращаем простые $sm/$md/... из colors-only.scss в карту,
-// которую понимает Bootstrap. Если какую-то ширину убрали —
-// берётся «родное» значение Bootstrap.
-$container-max-widths: (
-  sm:  if($sm  == null, 540px,  $sm),
-  md:  if($md  == null, 720px,  $md),
-  lg:  if($lg  == null, 960px,  $lg),
-  xl:  if($xl  == null, 1140px, $xl),
-  xxl: if($xxl == null, 1320px, $xxl)
-);
+// Карта $container-max-widths задаётся прямо в colors-only.scss,
+// здесь её переопределять не нужно.
 
 // Если какие-то оттенки серого в colors-only.scss не заданы
 // (оставлены как null), подставляем «родные» значения Bootstrap.
