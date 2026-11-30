@@ -6,7 +6,7 @@
 //  Без JavaScript-компонентов (модалки, тултипы, колапсы)
 // --------------------------------------------------
 
-@import "colors";                      // <-- ваши цвета (quick-colors.scss)
+@import "colors";                      // <-- ваши цвета и ширины (colors-only.scss)
 
 @import "bootstrap/scss/functions";
 @import "bootstrap/scss/variables";
