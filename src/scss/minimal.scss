@@ -1,8 +1,13 @@
 // --------------------------------------------------
-//  ВАРИАНТ 3 — самый лёгкий: сетка + цвета + минимум утилит
-//  (отступы margin/padding/gap, flex/display, размеры,
-//   видимость visibility, цвет текста и фон)
-//  БЕЗ: типографики, форм, кнопок, таблиц, карточек
+//  ВАРИАНТ 3 — «голая» сетка + цвета
+//  Включает: контейнеры, ряды/колонки (сетка строится в т.ч.
+//            утилитами .row/.col — их трогать нельзя),
+//            мини-сброс (box-sizing, базовый body),
+//            CSS-переменные ваших цветов (--bs-primary и др.)
+//            и небольшой набор утилит (flex, отступы, размеры).
+//  БЕЗ: типографики (h1-h6, .display-*, .lead), форм, кнопок,
+//       таблиц, карточек, алертов, бейджей и лишних утилит
+//       (позиционирование, рамки, скругления, тени...).
 //  Подходит, когда дизайн верстается полностью вручную.
 // --------------------------------------------------
 
@@ -17,33 +22,59 @@
 $enable-dark-mode:        false; // тёмная тема [data-bs-theme]
 $enable-negative-margins: true;  // классы вида .m-n3 (пригодятся)
 
-// --- Какие утилиты попадут в сборку ---
-// Оставляем только рабочие лошадки: флекс/display, отступы
-// (margin/padding/gap), размеры, видимость, цвет текста и фон.
+// --- Минимальный набор утилит ---------------------------
+// Берём карту Bootstrap целиком (в ней живут .row, .container,
+// gutters — без них сетки не будет) и оставляем только нужные
+// группы с ограниченным списком значений.
 // Полный список групп: node_modules/bootstrap/scss/_utilities.scss
 @import "bootstrap/scss/utilities";
 
-$utilities: map-remove(
-  $utilities,
-  "align", "float", "object-fit", "opacity",
-  "overflow", "overflow-x", "overflow-y",
-  "shadow", "focus-ring",
-  "position", "top", "bottom", "start", "end", "translate-middle",
-  "border", "border-top", "border-end", "border-bottom", "border-start",
-  "border-color", "subtle-border-color", "border-width", "border-opacity",
-  "font-family", "font-size", "font-style", "font-weight", "line-height",
-  "text-align", "text-decoration", "text-transform",
-  "white-space", "word-wrap",
-  "text-opacity", "text-color",
-  "link-opacity", "link-offset", "link-underline", "link-underline-opacity",
-  "bg-opacity", "subtle-background-color", "gradient",
-  "user-select", "pointer-events",
-  "rounded", "rounded-top", "rounded-end", "rounded-bottom", "rounded-start",
-  "z-index"
-);
+// Группы, которые нужны самой сетке (генератор колонок и gutters):
+$keep: ("columns", "gutters", "grid-template-columns", "grid-rows", "grid-column",
+        // базовые инструменты вёрстки:
+        "display", "flex-direction", "flex-wrap", "flex-grow-shrink",
+        "justify-content", "align-items", "align-content", "align-self",
+        "order", "gap", "margin", "margin-x", "margin-y",
+        "padding", "padding-x", "padding-y",
+        "width", "height", "visibility");
 
-// --- Сами стили: только переменные + контейнеры + сетка ---
-@import "bootstrap/scss/root";          // CSS-переменные (в т.ч. ваши цвета)
+$my-utilities: ();
+@each $key, $util in $utilities {
+  @if index($keep, $key) != null {
+    $my-utilities: map-merge($my-utilities, ($key: $util));
+  }
+}
+$utilities: $my-utilities;
+
+// Ограничиваем значения самых «многословных» групп,
+// чтобы не тащить десятки вариантов каждой утилиты.
+$utilities: map-merge($utilities, (
+  "display": map-merge(map-get($utilities, "display"),
+    (values: none inline inline-block block flex grid inline-flex)),
+  "width": map-merge(map-get($utilities, "width"),
+    (values: 25 50 75 100 auto)),
+  "height": map-merge(map-get($utilities, "height"),
+    (values: 25 50 75 100 auto)),
+));
+
+// --- Сами стили ------------------------------------------
+@import "bootstrap/scss/root";   // CSS-переменные (ваши цвета: --bs-primary и т.д.)
+
+// Мини-сброс вместо полного reboot: только то, без чего
+// сетка и вёрстка «поедут». Типографика (h1-h6 и пр.) сюда НЕ входит.
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: var(--bs-body-font-family);
+  font-size: var(--bs-body-font-size);
+  line-height: var(--bs-body-line-height);
+  color: var(--bs-body-color);
+  background-color: var(--bs-body-bg);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+img, svg { vertical-align: middle; }
+
 @import "bootstrap/scss/containers";
 @import "bootstrap/scss/grid";
 

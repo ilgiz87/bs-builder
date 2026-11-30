@@ -15,15 +15,17 @@ npm start       # (опционально) следить за файлами и
 
 | Файл | Для чего |
 |---|---|
-| `src/scss/colors.scss` | **Единственный файл, который нужно править** — основные цвета |
-| `src/scss/grid.scss` | Вариант 1: только сетка Bootstrap → `dist/css/bootstrap-grid.min.css` |
-| `src/scss/base.scss` | Вариант 2: сетка + цвета + базовое оформление (кнопки, формы, карточки, таблицы, алерты) без JS-компонентов → `dist/css/bootstrap-base.min.css` |
+| `src/scss/quick-colors.scss` | **Единственный файл, который нужно править** — основные цвета |
+| `src/scss/colors.scss` | Служебный: подключает quick-colors к сборке (трогать не нужно) |
+| `src/scss/grid.scss` | Вариант 1: только сетка → `dist/css/bootstrap-grid.min.css` (~29 КБ) |
+| `src/scss/base.scss` | Вариант 2: сетка + цвета + базовое оформление (кнопки, формы, карточки, таблицы) без JS-компонентов и без типографики/бейджей/алертов → `dist/css/bootstrap-base.min.css` (~164 КБ) |
+| `src/scss/minimal.scss` | Вариант 3: «голая» сетка + цвета. БЕЗ типографики, форм, кнопок — только сетка, мини-сброс и небольшой набор утилит (flex, отступы, размеры) → `dist/css/bootstrap-minimal.min.css` (~57 КБ) |
 | `build.js` | Скрипт сборки (трогать не нужно) |
 | `dist/css/` | Готовые CSS-файлы — их подключаете в HTML |
 
 ## Как сменить цвета
 
-1. Откройте `src/scss/colors.scss`.
+1. Откройте `src/scss/quick-colors.scss`.
 2. Поменяйте HEX-коды, например `$primary: #ff6600;`.
 3. Выполните `npm run build`.
 
